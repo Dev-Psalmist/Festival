@@ -1,209 +1,212 @@
 # ASAKE — VibeCheck AI
-## Festival Feedback Detective
+### Festival Feedback Detective
 
-ASAKE (VibeCheck AI) is a Python command-line application that helps festival organisers understand audience feedback using AI-powered review analysis and structured data analytics.
+**Turn festival feedback into decisions that improve the next event.**
 
-The application imports festival reviews from CSV files, validates and stores review data, analyses individual reviews using Google Gemini, identifies recurring complaints, compares festivals, and generates reports to support evidence-based event management decisions.
+ASAKE — VibeCheck AI is a festival feedback intelligence platform for event organisers. It brings attendee reviews into one place, uses Google Gemini to interpret what people are saying, and turns those reviews into practical insights about satisfaction, recurring complaints, and areas that need attention.
 
----
+The project is available in two forms:
 
-## Project Objectives
+- **Flask web application** — a browser-based dashboard for importing reviews, analysing feedback, exploring reports, comparing festivals, and asking questions.
+- **Python command-line application** — an interactive terminal workflow for the same core review-management and intelligence tasks, plus engineering self-checks and AI evaluation.
 
-Festival organisers receive feedback through different channels, but identifying recurring problems and understanding audience satisfaction can be difficult.
-
-ASAKE addresses this problem by helping organisers:
-
-- Understand audience sentiment.
-- Identify emotions and recurring discussion topics.
-- Detect complaints and classify complaint categories.
-- Identify areas requiring management attention.
-- Compare feedback across different festivals.
-- Ask questions about collected festival feedback.
-- Export festival intelligence reports.
-- Evaluate AI performance against manually labelled examples.
-
-## Features
-
-### 1. Festival Review Import
-- Import reviews from CSV files.
-- Validate required fields and review formats.
-- Reject invalid records with explanations.
-- Detect duplicate review IDs.
-- Store accepted reviews in JSON.
-
-### 2. Review Management
-- List imported festival reviews.
-- View import statistics.
-- Maintain review records locally.
-
-### 3. Gemini-Powered Review Analysis
-Analyse individual reviews using Google Gemini.
-
-The analysis produces:
-- Sentiment: positive, negative, or neutral.
-- Emotions.
-- Topics.
-- Complaint detection.
-- Complaint summary.
-- Recommendation.
-- Review summary.
-
-### 4. Festival Intelligence Reports
-Generate reports containing:
-- Total, analysed, and unanalyzed reviews.
-- Sentiment distribution and percentages.
-- Topic frequency.
-- Complaint categories.
-- Recurring complaints.
-- Priority insights.
-- Suggested management actions.
-- Recommendations and performance indicators.
-
-### 5. Festival Comparison
-Compare two festivals using their available review data and intelligence reports.
-
-### 6. AI-Powered Questions and Answers
-Ask questions about imported festival feedback. The AI assistant uses the supplied reviews and saved analyses as evidence.
-
-### 7. Report Export
-Export festival intelligence reports in:
-- JSON
-- CSV
-
-### 8. Engineering Self-Check
-Run the built-in engineering self-check to assess understanding of selected project concepts.
-
-### 9. Gold-Standard Evaluation
-Evaluate Gemini's predictions against a manually labelled dataset.
-
-The evaluation currently measures:
-- Sentiment accuracy.
-- Complaint detection accuracy.
-- Complaint category accuracy.
+The goal is simple: help festival teams move beyond reading reviews one by one and make better decisions using evidence from attendee experiences.
 
 ---
 
-## Technology Stack
+## What it does
 
-| Technology | Purpose |
+VibeCheck works with structured festival reviews. A review contains an ID, festival/event name, review text, and date. Reviews can be imported from CSV or received through the optional signed webhook endpoint.
+
+After reviews are collected, Gemini can analyse each review and return structured findings. The application stores those findings and combines them into festival-level reporting.
+
+### Main capabilities
+
+| Capability | What it helps organisers do |
 |---|---|
-| Python 3.12 | Core application |
-| Google Gemini | AI review analysis and question answering |
-| Google Gen AI SDK | Gemini API integration |
-| python-dotenv | Loading environment variables |
-| CSV | Review import and gold-standard dataset |
-| JSON | Local data persistence |
-| unittest | Automated testing |
+| Review import | Upload CSV feedback and validate records before saving them. |
+| Review management | Browse collected reviews and see which have saved AI analyses. |
+| AI review analysis | Classify sentiment, identify emotions and topics, flag complaints, and generate summaries and recommendations. |
+| Intelligence dashboard | See review coverage, sentiment indicators, complaint activity, priority issues, and management recommendations. |
+| Festival intelligence reports | Explore sentiment distribution, frequently mentioned topics, complaint categories, recurring issues, and suggested actions. |
+| Festival comparison | Compare two festivals using their available reviews and completed analyses. |
+| Ask VibeCheck | Ask natural-language questions about the stored feedback; answers are instructed to use the supplied reviews and analyses as evidence. |
+| Report exports | Download intelligence reports as JSON or CSV. |
+| Signed review webhook | Accept validated review data from an external system when webhook signing is configured. |
+| AI evaluation | Compare Gemini's predictions with a manually labelled gold-standard dataset. |
+
+### What Gemini analyses
+
+For each selected review, the AI analysis is designed to produce:
+
+- **Sentiment:** positive, negative, or neutral.
+- **Emotions:** emotions expressed in the review.
+- **Topics:** subjects mentioned by the attendee.
+- **Complaint detection:** whether a complaint is present.
+- **Complaint summary:** a short description of the issue, when applicable.
+- **Recommendation:** a practical improvement suggestion.
+- **Review summary:** a concise account of the attendee's experience.
+
+The reporting layer groups saved analyses to surface repeated issues and help organisers prioritise their response.
 
 ---
 
-## Project Structure
+## How it works
+
+1. **Collect feedback** — import a CSV file or send reviews to the configured webhook.
+2. **Validate records** — check required fields, date format, review length, and duplicate IDs.
+3. **Analyse reviews** — select reviews for Gemini-powered analysis.
+4. **Save results** — keep review records and their analyses in the application's JSON data files.
+5. **Build intelligence** — calculate sentiment and complaint metrics, identify recurring concerns, and prepare recommendations.
+6. **Take action** — review the dashboard, compare events, ask questions, and export reports for further use.
+
+AI analysis is performed on selected reviews; importing a review does not automatically mean it has been analysed.
+
+---
+
+## Technology
+
+- **Python** — application logic and data processing.
+- **Flask** — web application and routes.
+- **Google Gemini / Google Gen AI SDK** — review analysis and evidence-grounded question answering.
+- **HTML, CSS, and JavaScript** — browser interface and dashboard interactions.
+- **JSON** — local storage for reviews and saved analyses.
+- **CSV** — review imports, evaluation examples, and report exports.
+- **Gunicorn** — production WSGI server.
+- **unittest** — automated tests.
+
+---
+
+## Project structure
 
 ```text
-Festival-VibeCheck/
-│
-├── main.py
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── .env.example
-│
+Festival/
 ├── app/
-│   ├── __init__.py
-│   ├── models.py
-│   ├── ingest.py
-│   ├── storage.py
-│   ├── analysis_storage.py
-│   ├── evaluation.py
-│   ├── exports.py
-│   ├── self_check.py
-│   │
 │   ├── ai/
-│   │   ├── __init__.py
-│   │   ├── gemini.py
-│   │   └── qa.py
-│   │
-│   └── analytics/
-│       ├── __init__.py
-│       ├── insights.py
-│       └── comparison.py
-│
+│   │   ├── gemini.py                 # Gemini client and review analysis
+│   │   └── qa.py                     # Evidence-grounded question answering
+│   ├── analytics/
+│   │   ├── command_centre.py         # Dashboard monitoring data
+│   │   ├── comparison.py             # Festival comparison
+│   │   └── insights.py               # Reports, metrics, and recommendations
+│   ├── analysis_storage.py           # Saved AI analysis records
+│   ├── evaluation.py                 # Gold-standard evaluation
+│   ├── exports.py                    # JSON and CSV report exports
+│   ├── ingest.py                     # CSV review import
+│   ├── models.py                     # Review validation
+│   └── storage.py                    # Review persistence
 ├── data/
-│   ├── synthetic_reviews.csv
-│   ├── reviews.json
-│   ├── analyses.json
-│   ├── gold_standard.csv
-│   └── exports/
-│
-├── docs/
-│   └── TECHNICAL_DOCUMENTATION.md
-│
-└── tests/
-    ├── test_injest.py
-    ├── test_storage.py
-    ├── test_insights.py
-    ├── test_comparison.py
-    ├── test_exports.py
-    └── test_evaluation.py
+│   ├── reviews.json                  # Stored reviews
+│   ├── analyses.json                 # Saved AI analyses
+│   ├── synthetic_reviews.csv         # Example review data
+│   ├── gold_standard.csv             # Manually labelled evaluation data
+│   └── exports/                      # Generated reports
+├── static/
+│   ├── css/style.css
+│   └── js/
+├── templates/                        # Flask HTML pages and dashboard panels
+├── tests/                            # Automated test suite
+├── .env.example                      # Environment variable template
+├── main.py                           # Command-line application
+├── web_app.py                        # Flask web application
+└── requirements.txt
 ```
 
-## Installation
+---
 
-### Prerequisites
+## Getting started
+
+### Requirements
 
 - Python 3.12 or later.
-- Internet connection for Gemini-powered features.
-- A Google Gemini API key.
+- A Google Gemini API key for AI-powered analysis and question answering.
+- Internet access when using Gemini features.
 
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd Festival-VibeCheck
+git clone https://github.com/Dev-Psalmist/Festival.git
+cd Festival
 ```
 
-### 2. Create a virtual environment
+### 2. Create and activate a virtual environment
+
+Linux / macOS:
 
 ```bash
 python3 -m venv .venv
-```
-
-### 3. Activate the virtual environment
-
-Linux/macOS:
-
-```bash
 source .venv/bin/activate
 ```
 
-Windows:
+Windows PowerShell:
 
-```bash
-.venv\Scripts\activate
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 ```
 
-### 4. Install dependencies
+### 3. Install dependencies
 
 ```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 5. Configure environment variables
+### 4. Configure environment variables
 
-Create a local `.env` file in the project root.
+Copy the example file:
 
-Add:
+Linux / macOS:
+
+```bash
+cp .env.example .env
+```
+
+Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Open `.env` and add your Gemini API key:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=gemini-3.1-flash-lite
+GEMINI_MODEL=gemini-3.8-flash
+FLASK_SECRET_KEY=replace_with_a_long_random_secret
+VIBECHECK_WEBHOOK_SECRET=optional_webhook_signing_secret
 ```
 
-Replace the placeholder with your own Gemini API key.
+- `GEMINI_API_KEY` is required for Gemini analysis and question answering.
+- `GEMINI_MODEL` is optional; the application defaults to `gemini-3.8-flash` when it is not set.
+- `FLASK_SECRET_KEY` should be set to a strong, private value for deployed use.
+- `VIBECHECK_WEBHOOK_SECRET` is optional and enables signed webhook review intake when configured.
 
-**Important:** Never commit your `.env` file or expose your API key publicly.
+Never commit your real `.env` file or publish API keys and secrets.
 
-### 6. Run the application
+### 5. Run the web application
+
+For local development:
+
+```bash
+flask --app web_app run --debug
+```
+
+Then open:
+
+```text
+http://127.0.0.1:5000
+```
+
+For a production-style local run:
+
+```bash
+gunicorn web_app:app
+```
+
+### Run the command-line application
+
+The terminal version can also be started from the project root:
 
 ```bash
 python main.py
@@ -211,60 +214,107 @@ python main.py
 
 ---
 
-## Running the Tests
+## Importing reviews
 
-Run the automated test suite:
+Upload a CSV file from the web application's **Import Reviews** page. The CSV must include these column names:
+
+```csv
+id,event,text,created_at
+R001,City Music Festival,"The performances were excellent and well organised.",2026-06-14
+R002,City Music Festival,"The queue for entry was too long.",2026-06-14
+```
+
+Validation rules include:
+
+- A non-empty, unique review ID.
+- A non-empty festival/event name.
+- Review text between 5 and 500 characters.
+- A date in `YYYY-MM-DD` format.
+
+Invalid rows are rejected with validation feedback. Duplicate IDs are not added to the stored review collection.
+
+The repository includes `data/synthetic_reviews.csv` as sample data. These examples are useful for trying the workflow and should not be mistaken for verified feedback from real attendees.
+
+---
+
+## Web application pages
+
+The Flask interface includes:
+
+- **Dashboard** — overview of collected feedback and festival intelligence.
+- **Reviews** — browse imported attendee reviews and their analysis status.
+- **Import** — upload a CSV file of reviews.
+- **Analysis** — run Gemini analysis on a selected review and view saved results.
+- **Reports** — inspect aggregated festival intelligence and recommendations.
+- **Compare** — compare the feedback of two different festivals.
+- **Ask VibeCheck** — ask questions about the stored review evidence.
+
+Reports can be exported in JSON or CSV format.
+
+---
+
+## Optional webhook integration
+
+An external service can submit one review or a batch of reviews to:
+
+```text
+POST /api/webhooks/reviews
+```
+
+The webhook must be enabled by setting `VIBECHECK_WEBHOOK_SECRET`. Requests are authenticated with an HMAC-SHA256 signature in the `X-VibeCheck-Signature` header, formatted as:
+
+```text
+sha256=<hex_digest>
+```
+
+The digest is calculated over the exact raw HTTP request body using the configured secret. The endpoint accepts a JSON object containing either a `review` object or a non-empty `reviews` array. A maximum of 100 reviews is accepted per request. Each incoming review is validated before it is stored.
+
+Imported webhook reviews are not automatically analysed; run the review analysis workflow afterwards.
+
+---
+
+## Tests and evaluation
+
+Run the automated test suite from the repository root:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-The current development test suite has **61 passing tests**.
+The tests cover core areas including review ingestion, storage, analytics, festival comparison, report exports, and evaluation logic.
 
-These tests cover review ingestion, validation, storage, analytics, festival comparison, report exports, and gold-standard evaluation logic.
+The project also includes `data/gold_standard.csv`, a manually labelled dataset used by the command-line evaluation workflow. To run that evaluation:
 
-The automated evaluation tests use mocked AI responses; they do not replace live Gemini API acceptance testing.
+```bash
+python main.py
+```
+
+Then choose **Evaluate Gemini Against Gold Standard** from the menu. This evaluation makes Gemini API requests, so it requires a valid API key and may incur usage under your Google AI account.
+
+Evaluation scores depend on the examples in the gold-standard dataset. A small test dataset cannot establish that the model will be equally accurate on all real-world festival feedback.
 
 ---
 
-## Current Dataset
+## Data, privacy, and deployment notes
 
-The current local project data contains:
+- Reviews and analyses are stored in local JSON files under `data/`.
+- The application sends review text to Google Gemini when an AI analysis or question-answering request is made.
+- Do not upload personal, confidential, or sensitive attendee information unless you have the appropriate permission and have considered the relevant privacy requirements.
+- The current JSON-file storage approach is suitable for a simple deployment or prototype, but it is not a substitute for a managed database in a multi-instance or high-volume production environment.
+- The webhook endpoint verifies signed requests when configured. The web interface itself does not currently implement user login or role-based access control; deploy it behind appropriate access controls before using private or sensitive festival data.
+- AI-generated classifications and recommendations can be wrong. Organisers should check the original reviews and use human judgement before making operational decisions.
+- Dashboard monitoring figures are calculated from stored reviews and completed analyses; they are not a live feed from festival venues or external review platforms.
 
-| Dataset | Current count |
-|---|---:|
-| Stored festival reviews | 30 |
-| Saved Gemini analyses | 10 |
-| Gold-standard examples | 12 |
+---
 
-The gold-standard dataset contains manually labelled examples used to compare AI predictions with expected results.
+## Project purpose
 
-## Current Evaluation Results
+VibeCheck AI is built to help festival organisers listen to attendees at scale, understand what is working, identify what is going wrong, and prioritise improvements using review evidence.
 
-The most recent recorded gold-standard evaluation produced:
+**Better listening. Clearer insights. Better festivals.**
 
-| Metric | Result |
-|---|---:|
-| Sentiment accuracy | 83.33% (10/12) |
-| Complaint detection accuracy | 100% (12/12) |
-| Complaint category accuracy | 100% (6/6) |
+---
 
-Complaint category accuracy is calculated only from the six examples labelled as complaints. These results are based on a relatively small evaluation dataset and should not be treated as proof of perfect real-world performance.
+## License
 
-## Important Notes
-
-- Gemini-powered features require a valid API key and internet access.
-- AI-generated classifications and recommendations may be inaccurate and should be reviewed before operational decisions are made.
-- Review and analysis records are stored locally as JSON files.
-- The application is currently designed as a command-line tool.
-- The current dataset includes synthetic festival reviews.
-
-## Documentation
-
-For details about the application's internal architecture, data flow, AI integration, analytics, storage, evaluation, and security considerations, see:
-
-`docs/TECHNICAL_DOCUMENTATION.md`
-
-## Project Status
-
-ASAKE — VibeCheck AI is an actively developed Python project focused on applying AI and data analytics to festival feedback management.
+No license file is currently included in this repository. Unless a license is added, the default copyright rules apply and reuse or redistribution is not automatically granted.
